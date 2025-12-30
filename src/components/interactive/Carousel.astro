@@ -1,0 +1,153 @@
+---
+/** Carousel.astro — carrusel crossfade sin dependencias.
+ * Props:
+ *  - slides: Array<{ src: string; alt: string; href?: string; label?: string }>
+ *  - interval?: number (ms entre cambios, por defecto 4000)
+ *  - aspect?: string (clase Tailwind para el ratio, ej. "aspect-video")
+ *  - class?: string (clases extra para el contenedor)
+ */
+interface Slide {
+  src: string;
+  alt: string;
+  href?: string;
+  label?: string;
+}
+interface Props {
+  slides: Slide[];
+  interval?: number;
+  aspect?: string;
+  class?: string;
+}
+
+const {
+  slides = [] as Slide[],
+  interval = 4000,
+  aspect = 'aspect-video',
+  class: className = '',
+} = Astro.props as Props;
+---
+
+<div
+  class={`relative w-full ${aspect} overflow-hidden rounded-2xl border shadow-2xl backdrop-blur group ${className}`}
+  data-carousel
+  data-interval={interval}
+  tabindex="0"                         
+>
+  <!-- Slides apilados -->
+  {slides.map((s: Slide, i: number) => (
+    <a
+      href={s.href ?? '#'}
+      aria-label={s.label ?? s.alt}
+      class={`absolute inset-0 transition-opacity duration-700 slide ${i === 0 ? 'opacity-100' : 'opacity-0'}`}
+      tabindex="-1"
+    >
+      <img
+        src={s.src}
+        alt={s.alt}
+        class="h-full w-full object-cover select-none pointer-events-none"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </a>
+  ))}
+
+  <!-- Flechas -->
+  <!-- Flechas -->
+<button
+  class="btn-prev absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/30 text-white px-3 py-2
+         opacity-0 pointer-events-none
+         group-hover:opacity-100 group-hover:pointer-events-auto
+         focus:opacity-100 focus:pointer-events-auto
+         transition focus:outline-none"
+  aria-label="Anterior"
+  type="button"
+>‹</button>
+
+<button
+  class="btn-next absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/30 text-white px-3 py-2
+         opacity-0 pointer-events-none
+         group-hover:opacity-100 group-hover:pointer-events-auto
+         focus:opacity-100 focus:pointer-events-auto
+         transition focus:outline-none"
+  aria-label="Siguiente"
+  type="button"
+>›</button>
+
+
+  <!-- Dots -->
+  <div class="dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+    {slides.map((_, i: number) => (
+      <button
+        class={`dot h-2 w-2 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/50'} hover:bg-white transition`}
+        aria-label={`Ir al slide ${i + 1}`}
+        type="button"
+      />
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.currentScript?.parentElement;
+    if (!root) return;
+
+    const slides = root.querySelectorAll('.slide');
+    const dots   = root.querySelectorAll('.dot');
+    const prev   = root.querySelector('.btn-prev');
+    const next   = root.querySelector('.btn-next');
+    const attr   = root.getAttribute('data-interval');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let i = 0;
+    let timer = null;
+    let hovering = false;
+    const ms = Number(attr) || 4000;
+
+    function show(n) {
+      if (!slides.length) return;
+      slides[i]?.classList.replace('opacity-100', 'opacity-0');
+      dots[i]?.classList.replace('bg-white', 'bg-white/50');
+      i = (n + slides.length) % slides.length;
+      slides[i]?.classList.replace('opacity-0', 'opacity-100');
+      dots[i]?.classList.replace('bg-white/50', 'bg-white');
+    }
+
+    function start() {
+      if (prefersReduced || slides.length <= 1) return;
+      stop();
+      timer = setInterval(() => { if (!hovering) show(i + 1); }, ms);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    // Controles
+    next?.addEventListener('click', () => { show(i + 1); start(); });
+    prev?.addEventListener('click', () => { show(i - 1); start(); });
+    dots.forEach((d, idx) => d.addEventListener('click', () => { show(idx); start(); }));
+
+    // Pausa en hover
+    root.addEventListener('mouseenter', () => hovering = true);
+    root.addEventListener('mouseleave', () => hovering = false);
+
+    // Soporte teclado
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { show(i + 1); start(); }
+      if (e.key === 'ArrowLeft')  { show(i - 1); start(); }
+    });
+
+    // Prefetch de imágenes siguientes
+    slides.forEach((el, idx) => {
+      const img = el.querySelector('img');
+      if (!img || idx === 0) return;
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as  = 'image';
+      link.href = img.src;
+      document.head.appendChild(link);
+    });
+
+    start();
+  })();
+</script>

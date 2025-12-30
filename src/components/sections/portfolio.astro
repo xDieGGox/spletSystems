@@ -1,0 +1,107 @@
+---
+interface Project {
+  title: string;
+  desc: string;
+  image: string;   // ruta a /public/...
+  href?: string;   // opcional
+}
+
+const projects: Project[] = [
+  {
+    title: "Sistema de planificación",
+    desc: "Planificación de tareas del equipo de trabajo de la empresa cliente.",
+    image: "/portfolio/cronograma.webp",
+    href: "#",
+  },
+  {
+    title: "Sistema médico de historias clínicas",
+    desc: "Sitema para registro y seguimiento de pacientes.",
+    image: "/portfolio/historiasclinicas.webp",
+    href: "#",
+  },
+  {
+    title: "Formulario de control de pacientes",
+    desc: "Formulario para registro de la toma de medicamentos de pacientes con fechas y horas.",
+    image: "/portfolio/controlpacientes.webp",
+    href: "#",
+  },
+  {
+    title: "Catálogo de productos",
+    desc: "Pagina web para exhibición de productos de una farmacia",
+    image: "/portfolio/catalogo.webp",
+    href: "#",
+  },
+];
+---
+
+<section id="portfolio" class="relative w-full py-14 bg-white overflow-hidden">
+  <h2
+    class="mb-8 text-center text-3xl font-extrabold text-slate-900 md:text-4xl opacity-0 translate-y-10 transition-all duration-700 ease-out"
+    data-animate="fade-up"
+  >
+    Portafolio
+  </h2>
+
+  <div class="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-2 gap-6 px-4">
+    {projects.map((p, i) => {
+      const CardTag = p.href ? 'a' : 'div';
+      // delay escalonado (0ms, 120ms, 240ms, 360ms)
+      const delay = `${i * 120}ms`;
+      return (
+        <CardTag
+          href={p.href}
+          aria-label={p.title}
+          class={`group relative block overflow-hidden rounded-2xl border border-gray-200 shadow-sm
+                  opacity-0 translate-y-10 transition-all duration-700 ease-out
+                  hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-blue-500/20`}
+          style={{ transitionDelay: delay }}
+          data-animate="fade-up"
+        >
+          {/* Imagen de fondo */}
+          <img
+            src={p.image}
+            alt={p.title}
+            class="h-[260px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+            decoding="async"
+          />
+
+          {/* Overlay degradado */}
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent"></div>
+
+          {/* Contenido (título + descripción) */}
+          <div class="absolute inset-x-0 bottom-0 p-5">
+            <h3 class="text-white font-semibold text-lg md:text-xl transition-all duration-300 group-hover:text-[1.35rem] md:group-hover:text-2xl">
+              {p.title}
+            </h3>
+            <p class="mt-1 max-w-[52ch] text-white/90 text-sm md:text-base transition-all duration-300 group-hover:text-[1.02rem]">
+              {p.desc}
+            </p>
+          </div>
+
+          {/* Halo sutil tipo Services */}
+          <span
+            class="pointer-events-none absolute inset-0 rounded-2xl ring-0 ring-blue-500/0 transition-all duration-300 group-hover:ring-4 group-hover:ring-blue-500/10"
+            aria-hidden="true"
+          />
+        </CardTag>
+      );
+    })}
+  </div>
+
+  <script is:inline>
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    document.querySelectorAll('#portfolio [data-animate="fade-up"]').forEach((el) => io.observe(el));
+  </script>
+</section>

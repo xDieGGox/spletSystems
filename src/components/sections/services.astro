@@ -1,0 +1,97 @@
+---
+const services = [
+  {
+    title: "Desarrollo Web",
+    desc: "Sitios y páginas web rápidas, seguras y SEO-friendly.",
+    icon: "/icons/desarrollo.webp",
+  },
+  {
+    title: "Soluciones tecnológicas",
+    desc: "Chatbots, automatizaciones y formularios a medida.",
+    icon: "/icons/soluciones.webp",
+  },
+  {
+    title: "Soluciones a medida",
+    desc: "Sistemas adaptados a tus necesidades.",
+    icon: "/icons/medida.webp",
+  },
+];
+---
+
+<section id="servicios" class="relative w-full py-14 bg-white overflow-hidden">
+  <h2
+    class="mb-8 text-center text-3xl font-extrabold text-slate-900 md:text-4xl opacity-0 translate-y-10 transition-all duration-700 ease-out"
+    data-animate="fade-up"
+  >
+    Nuestros servicios
+  </h2>
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+    {services.map((s, i) => (
+      <article
+        class={`group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm opacity-0 translate-y-10 transition-all duration-700 ease-out delay-[${i * 150}ms]
+                hover:shadow-lg hover:-translate-y-0.5`}
+        data-animate="fade-up"
+      >
+        {/* Header (icono + título) */}
+        <header class="flex items-center gap-3">
+          {s.icon && (
+            <img
+              src={s.icon}
+              alt={s.title}
+              class="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"
+              loading="lazy"
+            />
+          )}
+          <h3
+            class="font-semibold text-lg md:text-xl transition-all duration-300
+                   group-hover:text-[1.35rem] md:group-hover:text-2xl"
+          >
+            {s.title}
+          </h3>
+        </header>
+
+        {/* Línea decorativa */}
+        <div class="relative mt-2 h-5">
+          <svg
+            viewBox="0 0 120 20"
+            class="absolute left-0 top-0 h-5 w-28 opacity-0 -translate-x-6
+                   transition-all duration-500 ease-out
+                   group-hover:translate-x-0 group-hover:opacity-100"
+            aria-hidden="true"
+          >
+            <line x1="0" y1="10" x2="100" y2="10" stroke="currentColor" stroke-width="3" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-sm text-gray-600">{s.desc}</p>
+
+        {/* Efecto de halo en hover */}
+        <span
+          class="pointer-events-none absolute inset-0 rounded-2xl ring-0 ring-blue-500/0 transition-all duration-300 group-hover:ring-4 group-hover:ring-blue-500/10"
+          aria-hidden="true"
+        />
+      </article>
+    ))}
+  </div>
+
+  <!-- Script para activar animaciones al hacer scroll -->
+  <script is:inline>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('opacity-0', 'translate-y-10');
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            observer.unobserve(entry.target); // para que no se repita
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    document.querySelectorAll('[data-animate="fade-up"]').forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+</section>

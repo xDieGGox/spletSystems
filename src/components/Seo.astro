@@ -1,0 +1,86 @@
+---
+// src/components/Seo.astro
+const {
+  title = 'Splet Systems | Desarrollo web, chatbots y soluciones tecnológicas en Ecuador',
+  description = 'Creamos sitios web rápidos y SEO-friendly, chatbots, automatizaciones y soluciones a medida. Agencia tecnológica en Cuenca, Ecuador.',
+  url = Astro.url?.href ?? 'https://spletsystems.com/',
+  image = 'https://spletsystems.com/og.webp',
+  locale = 'es_EC',
+  siteName = 'Splet Systems',
+  keywords = 'desarrollo web, landing pages, chatbots, automatizaciones, SEO, Ecuador, Cuenca, Splet Systems, soluciones tecnológicas, software a medida, sitios web rápidos',
+  noindex = false,
+} = Astro.props;
+
+const canonical = url.replace(/\/+$/, ''); // sin slash final
+---
+<!-- Básicos -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="keywords" content={keywords} />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content="Splet Systems — Desarrollo web y automatizaciones" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<!-- Favicons / PWA opcional -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#212e51" />
+
+<!-- JSON-LD: Organización + Sitio con SearchAction (para “sitelinks”) -->
+<script type="application/ld+json">
+{JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Splet Systems",
+  url: "https://spletsystems.com/",
+  logo: "https://spletsystems.com/logospletblanco.png",
+  sameAs: [
+    "https://www.facebook.com/spletsystems",
+    "https://www.instagram.com/spletsystems/"
+  ],
+  address: {
+    "@type":"PostalAddress",
+    addressLocality:"Cuenca",
+    addressCountry:"EC"
+  },
+  contactPoint: [{
+    "@type":"ContactPoint",
+    telephone:"+593963201168",
+    contactType:"customer service",
+    areaServed:"EC",
+    availableLanguage:["es"]
+  }]
+})}
+</script>
+
+<script type="application/ld+json">
+{JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Splet Systems",
+  url: "https://spletsystems.com/",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://spletsystems.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+})}
+</script>

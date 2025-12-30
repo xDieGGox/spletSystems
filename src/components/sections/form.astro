@@ -1,0 +1,202 @@
+---
+// Contact.astro
+const {
+  title = "Contáctanos",
+  subtitle = "¿Tienes un proyecto en mente o simplemente quieres saber más sobre nuestros servicios? Nos encantaría saber de ti.",
+  email = "info@spletsystems.com",
+  phone = "+593 963201168",
+} = Astro.props;
+---
+
+<section id="contacto" class="w-full bg-white py-16 overflow-hidden">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 lg:grid-cols-2 lg:items-center">
+
+    <!-- Columna izquierda -->
+    <div
+      data-animate="fade-up"
+      class="opacity-0 translate-y-10 transition-all duration-700 ease-out"
+    >
+      <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+        {title}
+      </h2>
+      <p class="mt-3 max-w-xl text-slate-600">{subtitle}</p>
+
+      <ul class="mt-8 space-y-4 text-slate-700">
+        <li class="flex items-center gap-3">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="m22 8-10 6L2 8" />
+          </svg>
+          <a href={`mailto:${email}`} class="hover:underline">{email}</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M2 5a2 2 0 0 1 2-2h2l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v2a2 2 0 0 1-2 2h-1C9.163 19 5 14.837 5 9V8a2 2 0 0 1-2-2z" />
+          </svg>
+          <a href={`tel:${phone}`} class="hover:underline">{phone}</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Columna derecha: formulario -->
+    <div
+      data-animate="fade-up"
+      class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:p-8 opacity-0 translate-y-10 transition-all duration-700 ease-out"
+    >
+      <form 
+        id="contactForm"
+        action="/api/form" 
+        method="post" 
+        class="space-y-5"
+        netlify-honeypot="_hp"
+      >
+        <input type="text" name="_hp" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <div>
+          <label for="name" class="mb-1 block text-sm font-semibold text-slate-700">Nombre</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            placeholder="Nombre completo"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none ring-0 transition focus:border-slate-400"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="mb-1 block text-sm font-semibold text-slate-700">Correo</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            placeholder="tucorreo@ejemplo.com"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none transition focus:border-slate-400"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="mb-1 block text-sm font-semibold text-slate-700">Mensaje</label>
+          <textarea
+            id="message"
+            name="message"
+            rows={5}
+            required
+            placeholder="¿Cómo te podemos ayudar?"
+            class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none transition focus:border-slate-400"
+          />
+        </div>
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-[#212e51] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 focus-visible:outline-none"
+        >
+          <!-- spinner oculto -->
+          <svg id="btnSpinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
+          </svg>
+          <span id="btnLabel">Enviar mensaje</span>   <!-- 👈 label -->
+        </button>
+        <p id="formMsg" class="text-xs text-slate-500"></p> <!-- 👈 mensaje -->
+
+        <p class="text-xs text-slate-500">
+          Respetamos tu privacidad. Nunca compartiremos tu información.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fade-up scroll animation -->
+  <script is:inline>
+    (() => {
+      const section = document.getElementById('contacto');
+      if (!section) return;
+
+      const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const elements = section.querySelectorAll('[data-animate="fade-up"]');
+
+      if (prefersReduced) {
+        elements.forEach((el) => {
+          el.classList.remove('opacity-0', 'translate-y-10');
+          el.classList.add('opacity-100', 'translate-y-0');
+        });
+        return;
+      }
+
+      const contactObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          contactObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.2 });
+
+      elements.forEach((el) => contactObserver.observe(el));
+    })();
+  </script>
+
+
+<!-- 🔽 NUEVO: envío con fetch, sin romper lo anterior -->
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+
+      const btn = document.getElementById('submitBtn');
+      const spinner = document.getElementById('btnSpinner');
+      const label = document.getElementById('btnLabel');
+      const msg = document.getElementById('formMsg');
+
+      function setLoading(on) {
+        if (!btn || !spinner || !label) return;
+        btn.disabled = on;
+        spinner.classList.toggle('hidden', !on);
+        label.textContent = on ? 'Enviando...' : 'Enviar mensaje';
+      }
+
+      function showMsg(text, ok = true) {
+        if (!msg) return;
+        msg.textContent = text;
+        msg.className = 'text-sm mt-2 ' + (ok ? 'text-green-600' : 'text-red-600');
+        // ocultar tras 6s
+        clearTimeout(window.__contactMsgTimer);
+        window.__contactMsgTimer = setTimeout(() => {
+          msg.textContent = '';
+          msg.className = 'text-xs text-slate-500';
+        }, 6000);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault(); // 👈 evita navegar a /api/form
+        setLoading(true);
+        showMsg('');
+
+        try {
+          const fd = new FormData(form);
+          const res = await fetch(form.action, { method: 'POST', body: fd });
+          const data = await res.json().catch(() => ({}));
+
+          if (res.ok && data.ok) {
+            showMsg('¡Gracias! Hemos recibido tu mensaje y te contactaremos pronto.', true);
+            form.reset();
+          } else {
+            showMsg('No se pudo enviar. Intenta nuevamente en un momento.', false);
+          }
+        } catch {
+          showMsg('Error de red. Verifica tu conexión e intenta otra vez.', false);
+        } finally {
+          setLoading(false);
+        }
+      }, { passive: false });
+    })();
+  </script>
+
+
+</section>

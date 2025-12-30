@@ -1,0 +1,27 @@
+---
+import Welcome from '../components/Welcome.astro';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/sections/header.astro';
+import Footer from '../components/sections/footer.astro';
+import Hero from '../components/sections/hero.astro';
+import TechCarousel from '../components/sections/techcarousel.astro';
+import Services from '../components/sections/services.astro';
+import Form from '../components/sections/form.astro';
+import CallAction from '../components/sections/calltoaction.astro';
+import Portfolio from '../components/sections/portfolio.astro';
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout title="Desarrollo Web y Chatbots en Ecuador | Splet Systems"
+        description="Páginas web modernas, SEO, chatbots y automatizaciones. Cuenca - Ecuador.">
+	<!-- <Welcome />-->
+	<Header />
+	<Hero/>
+	<Services/>
+	<CallAction/>
+	<Portfolio/>
+	<TechCarousel/>
+	<Form/>
+	<Footer/>
+</Layout>

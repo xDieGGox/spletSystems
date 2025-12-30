@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import Seo from '../components/Seo.astro';
+const pageTitle = Astro.props.title ?? 'Splet Systems | Desarrollo web y soluciones tecnológicas';
+const pageDesc  = Astro.props.description ?? 'Creamos sitios web rápidos, chatbots y automatizaciones en Ecuador.';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favisplet.svg" />
+		<Seo title={pageTitle} description={pageDesc} url={Astro.url?.href} />
+		<script
+			src="https://kit.fontawesome.com/98db1f0741.js"
+			crossorigin="anonymous"></script>
+
+
+		 <!-- Import Map para three.js -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@v0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+
+
+
+		<meta name="generator" content={Astro.generator} />
+		<title>Splet Systems</title>
+	</head>
+	<body>
+		<slot />
+		<!-- Botón flotante de WhatsApp -->
+		<a
+			href="https://wa.me/593963201168?text=Hola%20SpletSystems,%20quiero%20más%20información"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="fixed bottom-5 right-5 z-50 flex items-center justify-center rounded-full bg-green-500 text-white shadow-lg w-16 h-16 transition-transform hover:scale-125"
+			aria-label="Contáctanos por WhatsApp"
+		>
+			<i class="fa-brands fa-whatsapp text-3xl"></i>
+		</a>
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>

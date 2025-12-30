@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spletsystems.com/sitemap.xml
+Sitemap: https://spletsystems.com/sitemap-index.xml

@@ -1,0 +1,52 @@
+<header id="mainHeader" class="fixed inset-x-0 top-0 z-40 transition-all duration-300 ">
+  <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 font-extrabold text-lg">
+      <img class="h-10 w-auto object-contain" src="/logospletblanco.png" alt="Splet Systems - Desarrollo de software" />
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#servicios" class="text-white font-medium hover:text-sky-600">Servicios</a>
+      <a href="#portfolio" class="text-white font-medium hover:text-sky-600">Portafolio</a>
+      <a href="#tech-carousel" class="text-white font-medium hover:text-sky-600">Tecnologías</a>
+      <a href="https://wa.me/593963201168?text=Hola%20SpletSystems,%20quiero%20más%20información" target="_blank" class="text-white font-medium hover:text-sky-600">Contacto</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-200">☰</button>
+  </div>
+
+  <div id="mobileMenu" class="md:hidden hidden border-t border-slate-100 bg-white/95 backdrop-blur">
+    <div class="px-4 py-3 flex flex-col gap-3">
+      <a href="#servicios">Servicios</a>
+      <a href="#portfolio">Portafolio</a>
+      <a href="#tecnologia">Tecnología</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+
+  <script is:inline>
+    const header = document.getElementById('mainHeader');
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+
+    btn?.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    const onScroll = () => {
+      if (window.scrollY > 100) {
+        header.classList.add(
+          'bg-[#212e51]',
+          'border-b',
+          'shadow-sm'
+        );
+      } else {
+        header.classList.remove(
+          'bg-[#212e51]',
+          'border-b',
+          'shadow-sm'
+        );
+      }
+    };
+
+    onScroll(); //Se ejecuta al cargar la pagina
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
+</header>

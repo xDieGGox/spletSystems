@@ -1,0 +1,89 @@
+---
+import Carousel from "../interactive/Carousel.astro";
+/**
+ * Props opcionales para reutilizar en otras páginas.
+ */
+const {
+  bg = '/fondo1.webp',
+  title = 'Soluciones tecnológicas que impulsan tu negocio',
+  subtitle = 'Diseñamos y desarrollamos webs, chatbots, soluciones tecnológicas, UX y resultados.',
+  ctaLabel = 'Contáctanos aquí',
+  ctaHref = 'https://wa.me/593963201168?text=Hola%20SpletSystems,%20quiero%20más%20información',
+  alt = 'spletSystems — tecnología y desarrollo de software',
+  secondaryLabel = 'Ver portafolio',
+  secondaryHref = '#portfolio'
+} = Astro.props;
+
+
+
+const slides = [
+  { src: "carousel/mockup2.webp", alt: "Landing para ONG", href: "#portfolio", label: "Ver landing ONG" },
+  { src: "carousel/mockup3.webp", alt: "Dashboard de analytics", href: "#portfolio", label: "Ver dashboard" },
+  { src: "carousel/mockup1.webp", alt: "Ecommerce de salud", href: "#portfolio", label: "Ver ecommerce" },
+  { src: "carousel/mockup.webp", alt: "Ecommerce de salud", href: "#portfolio", label: "Ver ecommerce" },
+];
+
+
+---
+
+<section
+  class="relative min-h-[calc(100vh-4rem)] w-full overflow-hidden"
+  aria-label="Sección principal de bienvenida"
+>
+  <!-- Imagen de fondo a pantalla completa -->
+  <img
+    src={bg}
+    alt={alt}
+    class="absolute inset-0 h-full w-full object-cover bg-[#eee4d8]"
+    loading="eager"
+    decoding="async"
+  />
+
+  <!-- Capa de oscurecido + degradado para legibilidad del texto -->
+  <div class="absolute inset-0 bg-slate-900/40"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40"></div>
+
+  <!-- Contenido -->
+  <!-- pt-16 compensa el header sticky (h-16) para que no tape el contenido -->
+  <div class="relative z-10 pt-16">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-16 md:grid-cols-2">
+      <div class="text-white">
+        <h1 class="text-4xl font-extrabold leading-tight md:text-6xl">
+          {title}
+        </h1>
+        <p class="mt-4 max-w-xl text-lg text-white/90">
+          {subtitle}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={ctaHref} target="_blank" class="inline-flex items-center justify-center rounded-2xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
+            {ctaLabel}
+          </a>
+          <a href={secondaryHref} class="inline-flex items-center justify-center rounded-2xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20">
+            {secondaryLabel}
+          </a>
+        </div>
+
+        <!-- Micro-métricas de confianza (opcional) -->
+        <div class="mt-6 flex flex-wrap gap-6 text-white/80">
+          <div><span class="text-xl font-extrabold">+20</span> proyectos</div>
+          <div><span class="text-xl font-extrabold">Asesoría</span> continua</div>
+          <div><span class="text-xl font-extrabold">24h</span> respuesta</div>
+        </div>
+      </div>
+
+
+        <!-- Bloque derecho ahora con carrusel -->
+        <div class="hidden md:block">
+            <Carousel slides={slides} interval={2000} aspect="aspect-video" />
+        </div>
+
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <a href="#servicios"
+     class="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-semibold text-white/90 backdrop-blur transition hover:bg-white/20">
+    ↓ Ver más
+  </a>
+</section>

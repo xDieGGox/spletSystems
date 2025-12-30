@@ -1,0 +1,60 @@
+---
+// TechCarousel.astro
+const technologies = [
+  { src: "/laravel.png", alt: "Laravel" },
+  { src: "/angular.png", alt: "Angular" },
+  { src: "/docker.png", alt: "Docker" },
+  { src: "/mysql.webp", alt: "PostgreSQL" },
+  { src: "/astro.svg", alt: "Astro" },
+  { src: "/n8n.png", alt: "N8n" },
+];
+---
+
+<section id="tech-carousel" class="w-full py-8 bg-[#f9f9f9] overflow-hidden">
+  <h2
+    data-animate="fade-up"
+    class="mb-8 text-center text-3xl font-extrabold text-slate-900 md:text-4xl opacity-0 translate-y-10 transition-all duration-700 ease-out"
+  >
+    Tecnologías que usamos
+  </h2>
+  
+  <div class="grid grid-cols-2 md:grid-cols-6 gap-3 items-center justify-items-center">
+    {technologies.map((tech) => (
+      <div
+        data-animate="fade-up"
+        class="flex flex-col items-center opacity-0 translate-y-10 transition-all duration-700 ease-out"
+      >
+        <img src={tech.src} alt={tech.alt} class="w-28 h-28 object-contain" />
+      </div>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const section = document.getElementById('tech-carousel');
+      if (!section) return;
+
+      const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = section.querySelectorAll('[data-animate="fade-up"]');
+
+      if (prefersReduced) {
+        els.forEach((el) => {
+          el.classList.remove('opacity-0', 'translate-y-10');
+          el.classList.add('opacity-100', 'translate-y-0');
+        });
+        return;
+      }
+
+      const techObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          techObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.2, root: null });
+
+      els.forEach((el) => techObserver.observe(el));
+    })();
+  </script>
+</section>

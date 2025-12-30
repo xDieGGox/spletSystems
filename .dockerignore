@@ -1,0 +1,8 @@
+dist
+.git
+.vscode
+.env
+.env.local
+spletform-2cc03-firebase-adminsdk-fbsvc-7e320376cf.json
+Dockerfile
+docker-compose.yml
